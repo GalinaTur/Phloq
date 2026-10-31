@@ -1,6 +1,6 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
-import PasswordField from "~/components/PasswordField.vue";
+import PasswordField from "~/components/auth/PasswordField.vue";
 
 describe("PasswordField", () =>
 {

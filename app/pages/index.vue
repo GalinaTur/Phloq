@@ -1,117 +1,121 @@
 <script setup lang="ts">
-import styles from "./index.module.css";
-
-type Photo = {
-  id: number
-  title: string
-  category: string
-  author: string
-  imageUrl: string
-  shape: "portrait" | "landscape" | "square"
-}
-
-const photos: Photo[] = [
-  {
-    id: 1,
-    title: "Above the clouds",
-    category: "Nature",
-    author: "Maya Chen",
-    imageUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=85",
-    shape: "portrait",
-  },
-  {
-    id: 2,
-    title: "Quiet corners",
-    category: "Architecture",
-    author: "Alex Morgan",
-    imageUrl: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=85",
-    shape: "landscape",
-  },
-  {
-    id: 3,
-    title: "Into the wild",
-    category: "Wildlife",
-    author: "Jordan Lee",
-    imageUrl: "https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=1100&q=85",
-    shape: "portrait",
-  },
-  {
-    id: 4,
-    title: "Golden hour",
-    category: "Travel",
-    author: "Sam Rivera",
-    imageUrl: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1100&q=85",
-    shape: "landscape",
-  },
-  {
-    id: 5,
-    title: "Little details",
-    category: "Macro",
-    author: "Noah Kim",
-    imageUrl: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1100&q=85",
-    shape: "square",
-  },
-  {
-    id: 6,
-    title: "A slower pace",
-    category: "Landscape",
-    author: "Taylor Reed",
-    imageUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1100&q=85",
-    shape: "landscape",
-  },
-];
-
-const year = new Date().getFullYear();
+const {data: photos} = await useFetch("/api/photos", {default: () => []});
 </script>
 <template>
-  <div :class="styles.site">
-    <header :class="styles.header">
-      <div :class="styles.headerInner">
-        <NuxtLink :class="styles.brand" to="/" aria-label="Phloq home">
-          <span :class="styles.brandMark" aria-hidden="true">
-            <span /><span /><span /><span />
-          </span>
-          <span>phloq<span :class="styles.brandDot">.</span></span>
-        </NuxtLink>
-        <nav :class="styles.navigation" aria-label="Main navigation">
-          <a :class="styles.activeLink" href="#explore" aria-current="page">Explore</a>
-          <a href="#about">About</a>
-          <span :class="styles.navDivider" aria-hidden="true" />
-          <NuxtLink :class="styles.loginLink" to="/login">Log in</NuxtLink>
-          <NuxtLink :class="styles.signupButton" to="/register">Sign up</NuxtLink>
-        </nav>
-        <span :class="styles.headerNote">A space for visual stories</span>
-      </div>
-    </header>
-    <main>
-      <section id="explore" :class="styles.intro" aria-labelledby="explore-title">
-        <div :class="styles.eyebrow"><span :class="styles.eyebrowLine" /> DISCOVER &amp; BE INSPIRED</div>
-        <div :class="styles.introBottom">
-          <div>
-            <h1 id="explore-title">Explore the <em>extraordinary.</em></h1>
-            <p>Beautiful moments, different perspectives, and stories worth sharing.</p>
-          </div>
-          <span :class="styles.photoCount">01 — 06 <span> / CURATED MOMENTS</span></span>
+  <div>
+    <section id="explore" :class="$style.intro" aria-labelledby="explore-title">
+      <div :class="$style.eyebrow"><span :class="$style.eyebrowLine" /> DISCOVER &amp; BE INSPIRED</div>
+      <div :class="$style.introBottom">
+        <div>
+          <h1 id="explore-title">Explore the <em>extraordinary.</em></h1>
+          <p>Beautiful moments, different perspectives, and stories worth sharing.</p>
         </div>
-      </section>
-      <section :class="styles.gallery" aria-label="Featured photographs">
-        <article v-for="photo in photos" :key="photo.id" :class="[styles.photoCard, styles[photo.shape]]">
-          <div :class="styles.photoFrame">
-            <img :src="photo.imageUrl" :alt="photo.title" :loading="photo.id > 3 ? 'lazy' : 'eager'">
-            <span :class="styles.category">{{ photo.category }}</span>
-          </div>
-          <div :class="styles.photoDetails">
-            <h2>{{ photo.title }}</h2>
-            <span>by {{ photo.author }}</span>
-          </div>
-        </article>
-      </section>
-    </main>
-    <footer id="about" :class="styles.footer">
-      <span :class="styles.footerBrand">phloq<span :class="styles.brandDot">.</span></span>
-      <span>Made for moments worth keeping.</span>
-      <span>© {{ year }} Phloq</span>
-    </footer>
+        <span :class="$style.photoCount">01 — 06 <span> / CURATED MOMENTS</span></span>
+      </div>
+    </section>
+    <section :class="$style.gallery" aria-label="Featured photographs">
+      <PhotoCard v-for="(photo, index) in photos" :key="photo.id" :photo="photo" :eager="index < 3" />
+    </section>
   </div>
 </template>
+<style module>
+.intro {
+  max-width: 1440px;
+  margin: auto;
+  padding: 77px 5% 42px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .23em;
+  color: var(--accent);
+}
+
+.eyebrowLine {
+  width: 25px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.introBottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.intro h1 {
+  margin: 17px 0 13px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(40px, 5.1vw, 76px);
+  font-weight: 400;
+  line-height: 1.09;
+  letter-spacing: -.045em;
+}
+
+.intro h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.intro p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.photoCount {
+  padding-bottom: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.photoCount span {
+  color: #9B9E97;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.gallery {
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 5% 100px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 22px;
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photoCount {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro {
+    padding: 56px 6% 30px;
+  }
+
+  .intro h1 {
+    font-size: 42px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 6% 70px;
+  }
+}
+</style>
 

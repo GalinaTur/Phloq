@@ -1,6 +1,10 @@
 :root {
     --background: #FFFFFF;
     --foreground: #171717;
+    --ink: #252923;
+    --muted: #7D827B;
+    --paper: #F8F8F4;
+    --accent: #738B6B;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import styles from "./AuthForm.module.css";
+import styles from "~/assets/css/auth-form.module.css";
 
 const {
   id = "password",

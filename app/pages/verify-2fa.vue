@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import styles from "~/components/AuthForm.module.css";
+import styles from "~/assets/css/auth-form.module.css";
+
+definePageMeta({
+  layout: "auth",
+  heading: "One more step.",
+  description: "Enter the 6-digit code from your authenticator app to verify your identity.",
+});
 
 const code = ref("");
 
@@ -16,7 +22,7 @@ function handleSubmit()
 }
 </script>
 <template>
-  <AuthLayout heading="One more step." description="Enter the 6-digit code from your authenticator app to verify your identity.">
+  <div>
     <form :class="styles.form" @submit.prevent="handleSubmit">
       <div :class="styles.field">
         <label :class="styles.label" for="code">Authentication code</label>
@@ -39,6 +45,6 @@ function handleSubmit()
       <p :class="styles.note">Codes usually refresh every 30 seconds. This screen is a visual prototype; verification is not active yet.</p>
     </form>
     <NuxtLink to="/login" :class="[styles.textLink, styles.backLink]">← Back to sign in</NuxtLink>
-  </AuthLayout>
+  </div>
 </template>
 
