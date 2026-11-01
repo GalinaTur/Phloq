@@ -7,24 +7,46 @@ definePageMeta({
   description: "Create your space to keep, discover, and share beautiful moments.",
 });
 
-function handleSubmit()
+const username = ref("");
+const email = ref("");
+const password = ref("");
+const errorMessage = ref("");
+
+async function handleSubmit(): Promise<void>
 {
-  // UI only: registration and password validation will be implemented with the API.
+  try
+  {
+    await $fetch("/api/users", {
+      method: "POST",
+      body: {
+        username: username.value,
+        email: email.value,
+        password: password.value,
+      },
+    });
+  }
+  catch (submitError: unknown)
+  {
+    const fetchError = submitError as { data?: { statusMessage?: string, message?: string } };
+    errorMessage.value = fetchError.data?.message
+      ?? fetchError.data?.statusMessage
+        ?? "Something went wrong.";
+  }
 }
 </script>
 <template>
   <form :class="styles.form" @submit.prevent="handleSubmit">
     <div :class="styles.field">
       <label :class="styles.label" for="username">Username</label>
-      <input id="username" :class="styles.input" name="username" placeholder="Choose a username" autocomplete="username" required minlength="3">
+      <input id="username" v-model.trim="username" :class="styles.input" name="username" placeholder="Choose a username" autocomplete="username" required minlength="3">
     </div>
     <div :class="styles.field">
       <label :class="styles.label" for="email">Email address</label>
-      <input id="email" :class="styles.input" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <input id="email" v-model.trim="email" :class="styles.input" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
     </div>
-    <AuthPasswordField placeholder="Create a password" autocomplete="new-password" :minlength="8" />
-    <AuthPasswordField id="confirmPassword" label="Confirm password" placeholder="Repeat your password" autocomplete="new-password" />
+    <AuthPasswordField placeholder="Create a password" v-model="password" autocomplete="new-password" :minlength="8" />
     <button :class="styles.primary" type="submit">Create account</button>
+    <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
   </form>
 </template>
 
