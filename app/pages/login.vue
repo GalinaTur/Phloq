@@ -2,6 +2,7 @@
 import styles from "~/assets/css/auth-form.module.css";
 
 definePageMeta({
+  pageTransition: { name: "slide-right", mode: "out-in" },
   layout: "auth",
   heading: "Welcome back.",
   description: "Sign in to continue collecting the moments that matter.",

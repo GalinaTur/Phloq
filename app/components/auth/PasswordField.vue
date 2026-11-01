@@ -15,6 +15,7 @@ const {
   minlength?: number
 }>();
 
+const model = defineModel<string>({default: ""});
 const show = ref(false);
 </script>
 <template>
@@ -23,6 +24,7 @@ const show = ref(false);
     <div :class="styles.inputWrap">
       <input
           :id="id"
+          v-model="model"
           :class="[styles.input, styles.passwordInput]"
           :name="id"
           :type="show ? 'text' : 'password'"

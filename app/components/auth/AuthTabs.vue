@@ -39,7 +39,7 @@ const route = useRoute();
   font-weight: 600;
   color: #7D827B;
   text-decoration: none;
-  transition: background .2s, color .2s, box-shadow .2s;
+  transition: background 0.8s, color 0.8s, box-shadow 0.8s;
 }
 
 .tab:hover {

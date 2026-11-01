@@ -8,17 +8,14 @@
         <span>phloq<span :class="$style.brandDot">.</span></span>
       </NuxtLink>
       <nav :class="$style.navigation" aria-label="Main navigation">
-        <a :class="$style.activeLink" href="#explore" aria-current="page">Explore</a>
+        <a :class="$style.activeLink" href="/" aria-current="page">Explore</a>
         <a href="#about">About</a>
-        <span :class="$style.navDivider" aria-hidden="true" />
-        <NuxtLink :class="$style.loginLink" to="/login">Log in</NuxtLink>
-        <NuxtLink :class="$style.signupButton" to="/register">Sign up</NuxtLink>
+        <NuxtLink :class="$style.signIn" to="/login">Sign in</NuxtLink>
+        <NuxtLink :class="$style.joinButton" to="/register">Join Phloq <span aria-hidden="true">↗</span></NuxtLink>
       </nav>
-      <span :class="$style.headerNote">A space for visual stories</span>
     </div>
   </header>
 </template>
-
 <style module>
 .header {
   border-bottom: 1px solid #E6E7DF;
@@ -66,6 +63,7 @@
 }
 
 .navigation {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 35px;
@@ -95,47 +93,23 @@
   background: #D5D8CE;
 }
 
-.navigation .loginLink {
-  position: relative;
-  padding: 6px 2px;
+.navigation .signIn {
+  margin-left: auto;
   color: var(--ink);
+  white-space: nowrap;
 }
 
-.navigation .loginLink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .25s ease;
-}
-
-.navigation .loginLink:hover::after,
-.navigation .loginLink:focus-visible::after {
-  transform: scaleX(1);
-}
-
-.navigation .signupButton {
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 20px;
-  border-radius: 999px;
+.navigation .joinButton,
+.navigation .joinButton:hover {
+  background: #596B4B;
   color: #FFFFFF;
-  letter-spacing: .02em;
-  background: linear-gradient(135deg, #809775, var(--accent));
-  box-shadow: 0 6px 16px rgba(115, 139, 107, .3);
-  transition: transform .2s ease, box-shadow .2s ease;
+  border-radius: 4px;
+  padding: 13px 19px;
+  white-space: nowrap;
 }
 
-.navigation .signupButton:hover,
-.navigation .signupButton:focus-visible {
-  color: #FFFFFF;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(115, 139, 107, .4);
+.navigation .joinButton span {
+  margin-left: 13px;
 }
 
 @media (max-width: 900px) {
@@ -162,9 +136,10 @@
     display: none;
   }
 
-  .navigation .signupButton {
-    padding: 8px 14px;
+  .navigation .joinButton {
+    padding: 11px 14px;
   }
 }
 </style>
-
+<script setup lang="ts">
+</script>

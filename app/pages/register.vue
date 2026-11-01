@@ -2,6 +2,7 @@
 import styles from "~/assets/css/auth-form.module.css";
 
 definePageMeta({
+  pageTransition: { name: "slide-left", mode: "out-in" },
   layout: "auth",
   heading: "Join the community.",
   description: "Create your space to keep, discover, and share beautiful moments.",

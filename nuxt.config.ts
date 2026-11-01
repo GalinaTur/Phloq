@@ -10,6 +10,11 @@ export default defineNuxtConfig({
 			meta: [{name: "description", content: "Phloq — a space for visual stories."}],
 			link: [{rel: "icon", href: "/favicon.ico"}],
 		},
+		pageTransition: { name: 'page', mode: 'out-in' },
+		layoutTransition: { name: 'layout', mode: 'out-in' },
 	},
+	runtimeConfig: {
+		databaseUrl: ""
+	}
 });
 
