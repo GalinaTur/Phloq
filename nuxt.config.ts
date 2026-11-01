@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
 	compatibilityDate: "2025-07-15",
 	devtools: {enabled: true},
-	modules: ["@pinia/nuxt"],
+	modules: ["@pinia/nuxt", "nuxt-auth-utils"],
 	css: ["~/assets/css/main.css"],
 	app: {
 		head: {
@@ -10,8 +10,8 @@ export default defineNuxtConfig({
 			meta: [{name: "description", content: "Phloq — a space for visual stories."}],
 			link: [{rel: "icon", href: "/favicon.ico"}],
 		},
-		pageTransition: { name: 'page', mode: 'out-in' },
-		layoutTransition: { name: 'layout', mode: 'out-in' },
+		pageTransition: {name: "page", mode: "out-in"},
+		layoutTransition: {name: "layout", mode: "out-in"},
 	},
 	runtimeConfig: {
 		databaseUrl: ""

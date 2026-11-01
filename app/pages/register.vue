@@ -2,7 +2,7 @@
 import styles from "~/assets/css/auth-form.module.css";
 
 definePageMeta({
-  pageTransition: { name: "slide-left", mode: "out-in" },
+  pageTransition: {name: "slide-left", mode: "out-in"},
   layout: "auth",
   heading: "Join the community.",
   description: "Create your space to keep, discover, and share beautiful moments.",
@@ -13,8 +13,16 @@ const email = ref("");
 const password = ref("");
 const errorMessage = ref("");
 
+const {user, fetch} = useUserSession();
+
+watch([username, email], () =>
+{
+  errorMessage.value = "";
+});
+
 async function handleSubmit(): Promise<void>
 {
+  errorMessage.value = "";
   try
   {
     await $fetch("/api/users", {
@@ -25,12 +33,30 @@ async function handleSubmit(): Promise<void>
         password: password.value,
       },
     });
+
+    await fetch();
+
+    const publicId = user.value?.publicId;
+    await navigateTo(publicId ? `/users/${publicId}` : "/");
   }
   catch (submitError: unknown)
   {
-    const fetchError = submitError as { data?: { statusMessage?: string, message?: string } };
-    errorMessage.value = fetchError.data?.message
-      ?? fetchError.data?.statusMessage
+    const fetchError = submitError as {
+      statusCode?: number;
+      data?: { message?: string; data?: { fieldErrors?: Record<string, string[]> } };
+    };
+    const status = fetchError.statusCode ?? 500;
+
+    if (status >= 500)
+    {
+      errorMessage.value = "Something went wrong. Please try again.";
+      return;
+    }
+
+    const fieldErrors = fetchError.data?.data?.fieldErrors;
+    const firstFieldError = fieldErrors ? Object.values(fieldErrors).flat()[0] : undefined;
+    errorMessage.value = firstFieldError
+        ?? fetchError.data?.message
         ?? "Something went wrong.";
   }
 }
@@ -47,7 +73,7 @@ async function handleSubmit(): Promise<void>
     </div>
     <AuthPasswordField placeholder="Create a password" v-model="password" autocomplete="new-password" :minlength="8" />
     <button :class="styles.primary" type="submit">Create account</button>
-    <p v-if="errorMessage" role="alert">{{ errorMessage }}</p>
+    <p v-if="errorMessage" :class="styles.alert" role="alert">{{ errorMessage }}</p>
   </form>
 </template>
 

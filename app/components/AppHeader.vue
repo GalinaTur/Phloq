@@ -1,3 +1,12 @@
+<script setup lang="ts">
+const {user, loggedIn, clear} = useUserSession();
+
+async function logout()
+{
+  await clear();
+  await navigateTo("/");
+}
+</script>
 <template>
   <header :class="$style.header">
     <div :class="$style.headerInner">
@@ -8,10 +17,17 @@
         <span>phloq<span :class="$style.brandDot">.</span></span>
       </NuxtLink>
       <nav :class="$style.navigation" aria-label="Main navigation">
+        <NuxtLink v-if="loggedIn" :to="`/users/${user?.publicId}`">You</NuxtLink>
+        <span v-if="loggedIn" :class="$style.navDivider" aria-hidden="true" />
         <a :class="$style.activeLink" href="/" aria-current="page">Explore</a>
         <a href="#about">About</a>
-        <NuxtLink :class="$style.signIn" to="/login">Sign in</NuxtLink>
-        <NuxtLink :class="$style.joinButton" to="/register">Join Phloq <span aria-hidden="true">↗</span></NuxtLink>
+        <template v-if="loggedIn">
+          <NuxtLink :class="$style.signInOut" @click="logout">Sign out <span aria-hidden="true"></span></NuxtLink>
+        </template>
+        <template v-else>
+          <NuxtLink :class="$style.signInOut" to="/login">Sign in</NuxtLink>
+          <NuxtLink :class="$style.joinButton" to="/register">Join Phloq <span aria-hidden="true">↗</span></NuxtLink>
+        </template>
       </nav>
     </div>
   </header>
@@ -93,7 +109,7 @@
   background: #D5D8CE;
 }
 
-.navigation .signIn {
+.navigation .signInOut {
   margin-left: auto;
   color: var(--ink);
   white-space: nowrap;
