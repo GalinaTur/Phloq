@@ -6,6 +6,7 @@ definePageMeta({
   layout: "auth",
   heading: "Join the community.",
   description: "Create your space to keep, discover, and share beautiful moments.",
+  middleware: "guest"
 });
 
 const username = ref("");
@@ -13,7 +14,7 @@ const email = ref("");
 const password = ref("");
 const errorMessage = ref("");
 
-const {user, fetch} = useUserSession();
+const {fetch} = useUserSession();
 
 watch([username, email], () =>
 {
@@ -23,42 +24,24 @@ watch([username, email], () =>
 async function handleSubmit(): Promise<void>
 {
   errorMessage.value = "";
-  try
-  {
-    await $fetch("/api/users", {
-      method: "POST",
-      body: {
-        username: username.value,
-        email: email.value,
-        password: password.value,
-      },
-    });
 
-    await fetch();
-
-    const publicId = user.value?.publicId;
-    await navigateTo(publicId ? `/users/${publicId}` : "/");
-  }
-  catch (submitError: unknown)
-  {
-    const fetchError = submitError as {
-      statusCode?: number;
-      data?: { message?: string; data?: { fieldErrors?: Record<string, string[]> } };
-    };
-    const status = fetchError.statusCode ?? 500;
-
-    if (status >= 500)
-    {
-      errorMessage.value = "Something went wrong. Please try again.";
-      return;
+  const {error} = await useApiRequest("/api/users", {
+    method: "POST",
+    body: {
+      username: username.value,
+      email: email.value,
+      password: password.value
     }
+  });
 
-    const fieldErrors = fetchError.data?.data?.fieldErrors;
-    const firstFieldError = fieldErrors ? Object.values(fieldErrors).flat()[0] : undefined;
-    errorMessage.value = firstFieldError
-        ?? fetchError.data?.message
-        ?? "Something went wrong.";
+  if (error)
+  {
+    errorMessage.value = error;
+    return;
   }
+
+  await fetch();
+  await navigateTo("/profile-setup");
 }
 </script>
 <template>
@@ -76,4 +59,3 @@ async function handleSubmit(): Promise<void>
     <p v-if="errorMessage" :class="styles.alert" role="alert">{{ errorMessage }}</p>
   </form>
 </template>
-

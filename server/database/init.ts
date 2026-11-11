@@ -1,5 +1,5 @@
 // Standalone script: creates the database schema. Run with `npm run db:init`.
-import pg from "pg";
+import pg, { Client } from "pg";
 
 const connectionString = process.env.NUXT_DATABASE_URL;
 
@@ -15,20 +15,10 @@ try
 {
 	await client.connect();
 
-	await client.query(`DROP TABLE users`);
+	//	await client.query(`DROP TABLE users`);
 
-	await client.query(`
-        CREATE TABLE IF NOT EXISTS users
-        (
-            id            SERIAL PRIMARY KEY,
-            username      VARCHAR(50)  NOT NULL UNIQUE,
-            public_id     CHAR(12)     NOT NULL UNIQUE,
-            email         VARCHAR(255) NOT NULL UNIQUE,
-            password_hash VARCHAR(255) NOT NULL,
-            created_at    TIMESTAMPTZ DEFAULT NOW()
-        )
-	`);
-
+	await createUsersTable(client);
+	await createUserProfilesTable(client);
 	console.log("Database initialized successfully");
 }
 catch (error)
@@ -40,4 +30,37 @@ finally
 {
 	await client.end();
 }
+
+async function createUsersTable(client: Client): Promise<void>
+{
+	await client.query(`
+        CREATE TABLE IF NOT EXISTS users
+        (
+            id            SERIAL PRIMARY KEY,
+            username      VARCHAR(50)  NOT NULL UNIQUE,
+            public_id     CHAR(12)     NOT NULL UNIQUE,
+            email         VARCHAR(255) NOT NULL UNIQUE,
+            password_hash VARCHAR(255) NOT NULL,
+            created_at    TIMESTAMPTZ DEFAULT NOW()
+        )
+	`);
+}
+
+async function createUserProfilesTable(client: Client): Promise<void>
+{
+	await client.query(`
+        CREATE TABLE IF NOT EXISTS user_profiles
+        (
+            user_id       BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+			first_name    VARCHAR(50),
+			last_name     VARCHAR(50),
+            bio           TEXT,
+			country        VARCHAR(100),
+			city           VARCHAR(100),
+			occupation     VARCHAR(100)
+        )
+	`);
+}
+
+
 

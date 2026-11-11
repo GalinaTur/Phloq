@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const route = useRoute();
+const {loggedIn} = useUserSession();
+
 const year = new Date().getFullYear();
 </script>
 <template>
@@ -21,7 +23,7 @@ const year = new Date().getFullYear();
         <NuxtLink to="/" :class="$style.logo">phloq<span>.</span></NuxtLink>
       </div>
       <div :class="$style.formWrap">
-        <AuthTabs />
+        <AuthTabs v-if="!loggedIn" />
         <div :class="$style.sectionIntro">
           <span :class="$style.sectionEyebrow">YOUR CREATIVE SPACE</span>
           <h1>{{ route.meta.heading }}</h1>

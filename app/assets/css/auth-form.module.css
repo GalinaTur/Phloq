@@ -1,6 +1,10 @@
 .form {
     display: flex;
+    min-height: 50vh;
     flex-direction: column;
+    align-content: flex-end;
+    justify-content: space-between;
+
     gap: 20px;
 }
 
@@ -156,25 +160,19 @@
     15% {
         transform: translateX(-6px);
     }
-    /* Хитнувся вліво */
     30% {
         transform: translateX(5px);
     }
-    /* Хитнувся вправо */
     45% {
         transform: translateX(-4px);
     }
-    /* Знову вліво, але менше */
     60% {
         transform: translateX(3px);
     }
-    /* Знову вправо */
     75% {
         transform: translateX(-1px);
     }
-    /* Легесенько вліво */
     100% {
         transform: translateX(0);
     }
-    /* Зупинився по центру */
 }

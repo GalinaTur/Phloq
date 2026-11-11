@@ -6,6 +6,7 @@ declare module "#auth-utils"
 		publicId: string;
 		username: string;
 		email: string;
+		hasCompletedSetup?: boolean;
 	}
 }
 

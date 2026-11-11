@@ -22,7 +22,7 @@ async function logout()
         <a :class="$style.activeLink" href="/" aria-current="page">Explore</a>
         <a href="#about">About</a>
         <template v-if="loggedIn">
-          <NuxtLink :class="$style.signInOut" @click="logout">Sign out <span aria-hidden="true"></span></NuxtLink>
+          <NuxtLink :class="$style.signInOut" @click="logout">Sign out</NuxtLink>
         </template>
         <template v-else>
           <NuxtLink :class="$style.signInOut" to="/login">Sign in</NuxtLink>
@@ -113,6 +113,7 @@ async function logout()
   margin-left: auto;
   color: var(--ink);
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .navigation .joinButton,
