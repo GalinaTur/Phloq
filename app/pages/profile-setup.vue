@@ -7,7 +7,6 @@ definePageMeta({
   layout: "auth",
   heading: "Welcome to Phloq.",
   description: "Tell us a little about yourself. You can always change these details later.",
-  middleware: "auth"
 });
 
 const firstName = ref("");
@@ -17,17 +16,43 @@ const country = ref("");
 const city = ref("");
 const occupation = ref("");
 const errorMessage = ref("");
-
-//await navigateTo(publicId ? `/users/${publicId}` : "/");
-
 const currentStep = ref(1);
 
-function handleSubmit()
+const {user, fetch} = useUserSession();
+
+async function handleSubmit()
 {
   if (currentStep.value === 1)
   {
     currentStep.value = 2;
+    return;
   }
+
+  errorMessage.value = "";
+
+  const {data, error} = await useApiRequest("/api/users/me/profile", {
+    method: "POST",
+    body: {
+      firstName: firstName.value,
+      lastName: lastName.value,
+      bio: bio.value,
+      country: country.value,
+      city: city.value,
+      occupation: occupation.value
+    }
+  });
+
+  if (error)
+  {
+    errorMessage.value = error;
+    return;
+  }
+
+  await fetch();
+
+  const publicId = user.value?.publicId;
+  await navigateTo(publicId ? `/users/${publicId}` : "/");
+
 }
 </script>
 <template>
@@ -43,11 +68,27 @@ function handleSubmit()
             <div v-if="currentStep === 1" :class="[styles.form, 'step-fields']">
               <div :class="styles.field" class="field">
                 <label :class="styles.label" for="firstName">First name <span class="required">*</span></label>
-                <input id="firstName" name="firstName" v-model="firstName" :class="styles.input" type="text" placeholder="e.g. Luke" autocomplete="given-name" required />
+                <input id="firstName"
+                    name="firstName"
+                    v-model="firstName"
+                    :class="styles.input"
+                    type="text"
+                    placeholder="e.g. Luke"
+                    maxlength="100"
+                    autocomplete="given-name"
+                    required />
               </div>
               <div :class="styles.field" class="field">
                 <label :class="styles.label" for="lastName">Last name <span class="required">*</span></label>
-                <input id="lastName" name="lastName" v-model="lastName" :class="styles.input" type="text" placeholder="e.g. Skywalker" autocomplete="family-name" required />
+                <input id="lastName"
+                    name="lastName"
+                    v-model="lastName"
+                    :class="styles.input"
+                    type="text"
+                    placeholder="e.g. Skywalker"
+                    maxlength="100"
+                    autocomplete="family-name"
+                    required />
               </div>
               <div class="form-footer">
                 <span class="required-note"><span>*</span> Required fields</span>
@@ -57,17 +98,30 @@ function handleSubmit()
             <div v-else :class="[styles.form, 'step-fields']">
               <div :class="styles.field" class="field">
                 <label :class="styles.label" for="bio">A little about you <span class="optional">Optional</span></label>
-                <textarea id="bio" name="bio" v-model="bio" :class="styles.input" rows="3" placeholder="What inspires you? What do you love to photograph?"></textarea>
+                <textarea id="bio"
+                    name="bio"
+                    v-model="bio"
+                    :class="styles.input"
+                    rows="3"
+                    placeholder="What inspires you? What do you love to photograph?"
+                    maxlength="500"></textarea>
                 <span class="field-hint">A few words are enough to start.</span>
               </div>
               <div class="field-row">
                 <div :class="styles.field" class="field">
                   <label :class="styles.label" for="country">Country <span class="optional">Optional</span></label>
-                  <input id="country" name="country" v-model="country" :class="styles.input" type="text" placeholder="Where in the world?" autocomplete="country-name" />
+                  <input id="country"
+                      name="country"
+                      v-model="country"
+                      :class="styles.input"
+                      type="text"
+                      placeholder="Where in the world?"
+                      maxlength="100"
+                      autocomplete="country-name" />
                 </div>
                 <div :class="styles.field" class="field">
                   <label :class="styles.label" for="city">City <span class="optional">Optional</span></label>
-                  <input id="city" name="city" v-model="city" :class="styles.input" type="text" placeholder="Your current base" autocomplete="address-level2" />
+                  <input id="city" name="city" v-model="city" :class="styles.input" type="text" placeholder="Your current base" maxlength="100" autocomplete="address-level2" />
                 </div>
               </div>
               <div :class="styles.field" class="field">
@@ -78,6 +132,7 @@ function handleSubmit()
                     :class="styles.input"
                     type="text"
                     placeholder="e.g. Photographer, designer, dreamer..."
+                    maxlength="100"
                     autocomplete="organization-title" />
               </div>
               <div class="form-footer">

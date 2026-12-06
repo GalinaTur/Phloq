@@ -51,13 +51,13 @@ async function createUserProfilesTable(client: Client): Promise<void>
 	await client.query(`
         CREATE TABLE IF NOT EXISTS user_profiles
         (
-            user_id       BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-			first_name    VARCHAR(50),
-			last_name     VARCHAR(50),
-            bio           TEXT,
-			country        VARCHAR(100),
-			city           VARCHAR(100),
-			occupation     VARCHAR(100)
+            user_id    BIGINT PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+            first_name VARCHAR(50) NOT NULL,
+            last_name  VARCHAR(50) NOT NULL,
+            bio        TEXT,
+            country    VARCHAR(100),
+            city       VARCHAR(100),
+            occupation VARCHAR(100)
         )
 	`);
 }

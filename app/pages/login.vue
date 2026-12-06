@@ -6,7 +6,6 @@ definePageMeta({
   layout: "auth",
   heading: "Welcome back.",
   description: "Sign in to continue collecting the moments that matter.",
-  middleware: "guest"
 });
 
 const email = ref("");
@@ -30,7 +29,7 @@ async function handleSubmit(): Promise<void>
   if (error)
   {
     errorMessage.value = error;
-    return
+    return;
   }
 
   await fetch();

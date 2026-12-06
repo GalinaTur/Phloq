@@ -6,7 +6,6 @@ definePageMeta({
   layout: "auth",
   heading: "Join the community.",
   description: "Create your space to keep, discover, and share beautiful moments.",
-  middleware: "guest"
 });
 
 const username = ref("");

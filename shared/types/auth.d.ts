@@ -9,5 +9,3 @@ declare module "#auth-utils"
 		hasCompletedSetup?: boolean;
 	}
 }
-
-export {};

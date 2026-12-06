@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) =>
 		throw createError({
 			status: 400,
 			statusText: "Bad Request",
-			message: "Invalid user data",
+			message: result.error.issues.map(issue => issue.message).join("; "),
 			data: {fieldErrors: z.flattenError(result.error).fieldErrors},
 		});
 	}

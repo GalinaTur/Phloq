@@ -26,6 +26,7 @@ const year = new Date().getFullYear();
         <AuthTabs v-if="!loggedIn" />
         <div :class="$style.sectionIntro">
           <span :class="$style.sectionEyebrow">YOUR CREATIVE SPACE</span>
+        <AppButton :class="$style.signInOut" variant="text" @click="logout">Sign out</AppButton>
           <h1>{{ route.meta.heading }}</h1>
           <p>{{ route.meta.description }}</p>
         </div>

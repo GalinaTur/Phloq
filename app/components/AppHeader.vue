@@ -21,13 +21,13 @@ async function logout()
         <span v-if="loggedIn" :class="$style.navDivider" aria-hidden="true" />
         <a :class="$style.activeLink" href="/" aria-current="page">Explore</a>
         <a href="#about">About</a>
-        <template v-if="loggedIn">
-          <NuxtLink :class="$style.signInOut" @click="logout">Sign out</NuxtLink>
-        </template>
-        <template v-else>
-          <NuxtLink :class="$style.signInOut" to="/login">Sign in</NuxtLink>
-          <NuxtLink :class="$style.joinButton" to="/register">Join Phloq <span aria-hidden="true">↗</span></NuxtLink>
-        </template>
+        <div :class="$style.navigationActions">
+          <AppButton v-if="loggedIn" variant="text" @click="logout">Sign out</AppButton>
+          <template v-else>
+            <AppButton to="/login" variant="text">Sign in</AppButton>
+            <AppButton to="/register">Join Phloq <span aria-hidden="true">↗</span></AppButton>
+          </template>
+        </div>
       </nav>
     </div>
   </header>
@@ -109,24 +109,11 @@ async function logout()
   background: #D5D8CE;
 }
 
-.navigation .signInOut {
+.navigationActions {
+  display: flex;
+  align-items: center;
+  gap: 35px;
   margin-left: auto;
-  color: var(--ink);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.navigation .joinButton,
-.navigation .joinButton:hover {
-  background: #596B4B;
-  color: #FFFFFF;
-  border-radius: 4px;
-  padding: 13px 19px;
-  white-space: nowrap;
-}
-
-.navigation .joinButton span {
-  margin-left: 13px;
 }
 
 @media (max-width: 900px) {
@@ -149,13 +136,14 @@ async function logout()
     gap: 20px;
   }
 
+  .navigationActions {
+    gap: 20px;
+  }
+
   .navDivider {
     display: none;
   }
 
-  .navigation .joinButton {
-    padding: 11px 14px;
-  }
 }
 </style>
 <script setup lang="ts">
