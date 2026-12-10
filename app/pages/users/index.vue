@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const currentUserId = 42;
+const { user } = useUserSession();
+const publicId = user.value?.publicId;
 
-await navigateTo(`/users/${currentUserId}`);
+await navigateTo(publicId ? `/users/${encodeURIComponent(publicId)}` : "/login", { replace: true });
 </script>
 <template>
   <div>Redirect...</div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppButton from './AppButton.vue';
 const {user, loggedIn, clear} = useUserSession();
 
 async function logout()
@@ -41,7 +42,7 @@ async function logout()
 .headerInner {
   max-width: 1440px;
   margin: auto;
-  padding: 23px 5%;
+  padding: 5px 5%;
   display: flex;
   align-items: center;
   gap: 64px;
@@ -146,5 +147,3 @@ async function logout()
 
 }
 </style>
-<script setup lang="ts">
-</script>
