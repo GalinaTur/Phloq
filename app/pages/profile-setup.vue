@@ -147,7 +147,7 @@ async function handleSubmit()
   </main>
 </template>
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :global(body) {
   margin: 0;
@@ -185,8 +185,8 @@ async function handleSubmit()
 }
 
 .story-content h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 400;
+  font-family: 'Sora', Arial, Helvetica, sans-serif;
+  font-weight: 200;
   font-size: clamp(36px, 4vw, 61px);
   line-height: 1.13;
   letter-spacing: -1.5px;
@@ -242,8 +242,8 @@ async function handleSubmit()
 }
 
 .section-heading h1 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 400;
+  font-family: 'Sora', Arial, Helvetica, sans-serif;
+  font-weight: 200;
   font-size: clamp(45px, 5vw, 69px);
   letter-spacing: -2.7px;
   margin: 13px 0 13px;
@@ -252,7 +252,7 @@ async function handleSubmit()
 
 .section-heading h1 em {
   color: #82916C;
-  font-weight: 400;
+  font-weight: 200;
 }
 
 .section-heading p {

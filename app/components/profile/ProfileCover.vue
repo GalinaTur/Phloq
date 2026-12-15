@@ -150,9 +150,9 @@ defineProps<{ profile: ProfileData | null | undefined }>();
 
 .identity-copy h1 {
   margin: 0;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Sora', Arial, Helvetica, sans-serif;
+  font-weight: 800;
   font-size: clamp(23px, 2.5vw, 32px);
-  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -.025em;
   overflow-wrap: anywhere;

@@ -238,7 +238,8 @@ const {data: profile} = await useFetch(() => `/api/users/${route.params.user_id}
 }
 
 .gallery-footer > span {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Sora', Arial, Helvetica, sans-serif;
+  font-weight: 200;
   font-size: 14px;
   font-style: italic;
   color: var(--muted);

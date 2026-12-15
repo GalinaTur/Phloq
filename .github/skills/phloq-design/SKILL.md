@@ -55,15 +55,15 @@ Legacy auth/Explore screens used `--paper: #f8f8f4`, `--ink: #252923`, and `--ac
 
 ## Typography
 - **Body and controls:** `DM Sans`, with `Arial, Helvetica, sans-serif` fallback. Earlier auth and Explore prototypes use Arial; preserve those if editing in place.
-- **Editorial headings:** `Playfair Display`, fallback `Georgia, 'Times New Roman', serif`. Earlier pages use Georgia; both are acceptable if consistent within a page.
+- **Editorial headings:** `Sora`, weight `200`, fallback `Arial, Helvetica, sans-serif`. Load Sora globally so headings work on every route. Use this consistently for editorial display text.
 - **Logo:** bold modern sans, lowercase, tightly tracked (`letter-spacing: -2px` approximately), 29–36px desktop.
-- **Hero heading:** serif, regular weight, around `clamp(40px, 5vw, 76px)`; tight tracking ~`-.045em`.
-- **Section heading:** serif, regular weight, ~30–42px.
+- **Hero heading:** Sora, weight 200, around `clamp(40px, 5vw, 76px)`; tight tracking ~`-.045em`.
+- **Section heading:** Sora, weight 200, ~30–42px.
 - **Body copy:** 14–16px, generous `line-height: 1.7–1.9`.
 - **Labels/navigation:** 12–13px, readable and restrained.
 - **Eyebrows/kickers:** uppercase, ~10px, weight 700, `letter-spacing: .18em–.23em`, sage/olive.
 - **Metadata:** 10–12px, muted, never used for essential instructions.
-- Limit typefaces to the established sans + serif pairing. Do not add new font families casually.
+- Limit typefaces to the established DM Sans + Sora pairing. Do not add new font families casually.
 
 ## Layout and spacing
 - Max-width main content: ~1240px for profiles; up to ~1440px for Explore and gallery views.
@@ -93,7 +93,7 @@ Legacy auth/Explore screens used `--paper: #f8f8f4`, `--ink: #252923`, and `--ac
 - Use `object-fit: cover`, intentional crop, appropriate `alt`, lazy loading for below-fold photos.
 - Explore: editorial photo grid, typically 3 columns desktop, 2 tablet, 1–2 mobile depending on photo sizes; images can have varying aspect ratios.
 - Profile gallery: 3-column image grid desktop, 2 mobile; one taller feature tile is acceptable.
-- Photo titles can use small serif headings below images or subtle white overlays over dark gradient at bottom.
+- Photo titles can use small Sora headings at weight 200 below images or subtle white overlays over dark gradient at bottom.
 - Hover zoom extremely subtle (`scale(1.045)` over ~500ms), with reduced-motion alternative.
 - Keep image frames nearly square-cornered (3–4px), not pill-shaped.
 
@@ -104,20 +104,20 @@ Legacy auth/Explore screens used `--paper: #f8f8f4`, `--ink: #252923`, and `--ac
 
 ## Page-specific patterns
 ### Explore / discovery
-- Editorial introduction with small uppercase eyebrow, large serif headline, short muted description, optional photo count.
+- Editorial introduction with small uppercase eyebrow, large Sora headline at weight 200, short muted description, optional photo count.
 - Gallery is the main visual content. Avoid excessive filters/toolbars before they are needed.
 
 ### Login / Register / Verify 2FA
 - **Desktop:** split-screen composition, roughly 49% immersive photograph on the left / 51% warm-light form area on the right.
 - Left: full-height misty mountain / landscape photography, dark transparent overlay, white `phloq.` logo, poetic editorial headline/tagline near bottom.
-- Right: vertically centered form, max width ~420px, serif heading, muted helper text, simple inputs and olive primary CTA.
+- Right: vertically centered form, max width ~420px, Sora heading at weight 200, muted helper text, simple inputs and olive primary CTA.
 - **Mobile (<= ~680px):** hide the large visual panel; show the brand and full-width form with breathing room.
 - All three auth screens should share one visual layout and field/button patterns.
 
 ### Photographer profile
 - Header followed by a wide panoramic cover photo (~330px desktop / ~220px mobile).
 - Circular avatar overlaps cover edge (~136px desktop / ~94px mobile), with warm paper border.
-- Serif display name, muted `@username`, small uppercase photographer/location eyebrow.
+- Sora display name at weight 200, muted `@username`, small uppercase photographer/location eyebrow.
 - Follow action in olive, optional secondary icon button.
 - Biography left; statistics right or stacked on mobile (Photos, Followers, Following). Counts are displayed visually; backend calculations are a separate concern.
 - Editorial gallery heading (e.g. “Through my lens.”), understated tabs Photographs / Collections / About, photo grid, quiet footer.
@@ -134,7 +134,7 @@ Legacy auth/Explore screens used `--paper: #f8f8f4`, `--ink: #252923`, and `--ac
 
 ## Quality checklist (apply before finishing)
 1. Does the new UI visibly belong to the same Phloq family as Explore, auth, and profile?
-2. Are warm paper, charcoal, olive, editorial serif, and generous whitespace used consistently?
+2. Are warm paper, charcoal, olive, Sora headings at weight 200, and generous whitespace used consistently?
 3. Is the photo content prioritized over interface decoration?
 4. Does it work at desktop, tablet, and mobile widths without overflow?
 5. Are hover/focus/disabled states and text contrast accessible?
