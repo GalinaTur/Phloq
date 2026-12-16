@@ -1,0 +1,28 @@
+services:
+    app:
+        build: .
+        ports:
+            - "3000:3000"
+        environment:
+            DATABASE_URL: "${NUXT_DATABASE_URL}"
+            NUXT_APP_SECRET: "${NUXT_APP_SECRET}"
+        depends_on:
+            db:
+                condition: service_healthy
+
+    db:
+        image: postgres:18
+        environment:
+            POSTGRES_DB: phloq
+            POSTGRES_USER: phloq
+            POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+        volumes:
+            - postgres_data:/var/lib/postgresql
+        healthcheck:
+            test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "phloq", "-d", "phloq"]
+            interval: 5s
+            timeout: 3s
+            retries: 10
+
+volumes:
+    postgres_data:
