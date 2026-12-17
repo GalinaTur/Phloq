@@ -14,7 +14,12 @@ export default defineNuxtConfig({
 		layoutTransition: {name: "layout", mode: "out-in"},
 	},
 	runtimeConfig: {
-		databaseUrl: ""
+		databaseUrl: "",
+		session: {
+			cookie: {
+				secure: true,
+			},
+		},
 	}
 });
 

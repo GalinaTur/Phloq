@@ -6,6 +6,7 @@ services:
         environment:
             NUXT_DATABASE_URL: "${NUXT_DATABASE_URL}"
             NUXT_APP_SECRET: "${NUXT_APP_SECRET}"
+            NUXT_SESSION_COOKIE_SECURE: "false"
         depends_on:
             db:
                 condition: service_healthy
